@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import styles from "../../styles/notification-center.module.scss";
+import filterIcon from "../../assets/icons/fliter.png";
 
 interface NotificationItem {
   id: number;
@@ -10,10 +11,11 @@ interface NotificationItem {
   title: string;
   audience: string;
   lastResent: string;
+  status: boolean;
 }
 
 export default function NotificationCenter() {
-  const [notifications] = useState<NotificationItem[]>([
+  const [notifications, setNotifications] = useState<NotificationItem[]>([
     {
       id: 1,
       bannerType: "green",
@@ -21,6 +23,7 @@ export default function NotificationCenter() {
       title: "Testing",
       audience: "Customers",
       lastResent: "08-06-2026 03:52PM",
+      status: true,
     },
     {
       id: 2,
@@ -29,6 +32,7 @@ export default function NotificationCenter() {
       title: "adas",
       audience: "Customers",
       lastResent: "—",
+      status: true,
     },
     {
       id: 3,
@@ -37,8 +41,17 @@ export default function NotificationCenter() {
       title: "as",
       audience: "Customers",
       lastResent: "05-06-2026 10:32AM",
+      status: false,
     },
   ]);
+
+  const handleToggle = (id: number) => {
+    setNotifications(
+      notifications.map((item) =>
+        item.id === id ? { ...item, status: !item.status } : item
+      )
+    );
+  };
 
   return (
     <div className={styles.container}>
@@ -65,10 +78,8 @@ export default function NotificationCenter() {
           </div>
 
           <button className={styles.filterBtn}>
+            <img src={filterIcon.src} alt="Filter" width="16" height="16" />
             Filter
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-              <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3" />
-            </svg>
           </button>
         </div>
       </div>
@@ -87,6 +98,7 @@ export default function NotificationCenter() {
                 <th>Title</th>
                 <th>Audience</th>
                 <th>Last Resent</th>
+                <th>Availability Status</th>
                 <th style={{ width: "100px", textAlign: "right" }}>Action</th>
               </tr>
             </thead>
@@ -115,6 +127,16 @@ export default function NotificationCenter() {
                   <td className={styles.titleCell}>{item.title}</td>
                   <td>{item.audience}</td>
                   <td className={styles.dateCell}>{item.lastResent}</td>
+                  <td>
+                    <label className={styles.toggleSwitch}>
+                      <input
+                        type="checkbox"
+                        checked={item.status}
+                        onChange={() => handleToggle(item.id)}
+                      />
+                      <span className={styles.slider} />
+                    </label>
+                  </td>
                   <td className={styles.actionCell}>
                     <button className={styles.moreBtn}>•••</button>
                   </td>
@@ -129,10 +151,9 @@ export default function NotificationCenter() {
           <div className={styles.showEntries}>
             <span>Show</span>
             <select className={styles.select} defaultValue="10">
-              <option value="5">5</option>
-              <option value="10">10</option>
-              <option value="20">20</option>
-              <option value="50">50</option>
+              {["5", "10", "25", "50", "75", "100"].map((n) => (
+                <option key={n} value={n}>{n}</option>
+              ))}
             </select>
             <span>entries</span>
           </div>

@@ -1,16 +1,16 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import styles from "../../styles/home.module.scss";
 
 // Components
 import Navbar from "../../components/Navbar";
+import Topbar from "../../components/Topbar";
 import StoreManagement from "./store-management";
 import ProductCatalog from "./product-catalog";
 import OrdersRegistry from "./orders-registry";
 import NotificationCenter from "./notification-center";
 import DiscountCoupons from "./discount-coupons";
-import CategoriesManagement from "./categories-management";
 import RatingReview from "./rating-review";
 import AdminUsersSettings from "./admin-users-settings";
 import DeliveryAssignment from "./delivery-assignment";
@@ -46,6 +46,31 @@ export default function Home() {
   const [activeNav, setActiveNav] = useState<string>("Dashboard");
   const [activeTab, setActiveTab] = useState<string>("Cases");
   const [theme, setTheme] = useState<"light" | "dark">("light");
+
+  // Load active navigation tab from URL or localStorage on mount
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      const urlParams = new URLSearchParams(window.location.search);
+      const tabFromUrl = urlParams.get("tab");
+      const savedNav = localStorage.getItem("admin_active_nav");
+      if (tabFromUrl) {
+        setActiveNav(tabFromUrl);
+      } else if (savedNav) {
+        setActiveNav(savedNav);
+      }
+    }
+  }, []);
+
+  // Handler to navigate and persist tab state
+  const handleNavigate = (item: string) => {
+    setActiveNav(item);
+    if (typeof window !== "undefined") {
+      localStorage.setItem("admin_active_nav", item);
+      const url = new URL(window.location.href);
+      url.searchParams.set("tab", item);
+      window.history.replaceState({}, "", url.toString());
+    }
+  };
 
   // Mock data for the columns
   const caseAllocationCards: TaskCard[] = [
@@ -211,9 +236,9 @@ export default function Home() {
           <>
             {/* Title row */}
             <section className={styles.titleRow}>
-              <h1>ShopNDrop Overview</h1>
+              <h1>Overview</h1>
               <div className={styles.facepileContainer}>
-                <div style={{ fontSize: "0.8rem", fontWeight: "700", color: "#E68457" }}>
+                <div style={{ fontSize: "0.8rem", fontWeight: "700", color: "#6C38CC" }}>
                   Live System Metrics
                 </div>
               </div>
@@ -253,7 +278,7 @@ export default function Home() {
               </div>
 
               {/* Card 3: Active Stores */}
-              <div className={styles.statCard} style={{ cursor: "pointer" }} onClick={() => setActiveNav("Store")}>
+              <div className={styles.statCard} style={{ cursor: "pointer" }} onClick={() => handleNavigate("Store")}>
                 <div className={styles.iconWrapper}>
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                     <path d="m2 9 10-7 10 7v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z" />
@@ -268,7 +293,7 @@ export default function Home() {
               </div>
 
               {/* Card 4: Catalog Products */}
-              <div className={styles.statCard} style={{ cursor: "pointer" }} onClick={() => setActiveNav("Product")}>
+              <div className={styles.statCard} style={{ cursor: "pointer" }} onClick={() => handleNavigate("Product")}>
                 <div className={styles.iconWrapper}>
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
@@ -284,7 +309,7 @@ export default function Home() {
               </div>
 
               {/* Card 5: Registered Customers */}
-              <div className={styles.statCard} style={{ cursor: "pointer" }} onClick={() => setActiveNav("Customer")}>
+              <div className={styles.statCard} style={{ cursor: "pointer" }} onClick={() => handleNavigate("Customer")}>
                 <div className={styles.iconWrapper}>
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
@@ -301,7 +326,7 @@ export default function Home() {
               </div>
 
               {/* Card 6: Delivery Personnel */}
-              <div className={styles.statCard} style={{ cursor: "pointer" }} onClick={() => setActiveNav("Delivery Person")}>
+              <div className={styles.statCard} style={{ cursor: "pointer" }} onClick={() => handleNavigate("Delivery Person")}>
                 <div className={styles.iconWrapper}>
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                     <rect x="1" y="3" width="15" height="13" rx="2" ry="2"></rect>
@@ -324,7 +349,7 @@ export default function Home() {
               <div className={styles.overviewSection}>
                 <div className={styles.sectionHeader}>
                   <h3>Recent Orders</h3>
-                  <span className={styles.headerLink} onClick={() => setActiveNav("Orders")}>View All</span>
+                  <span className={styles.headerLink} onClick={() => handleNavigate("Orders")}>View All</span>
                 </div>
                 <table className={styles.overviewTable}>
                   <thead>
@@ -345,7 +370,7 @@ export default function Home() {
                       { id: "ORD9808", customer: "Michael Brown", store: "A2B Restaurant", amount: "$18.90", status: "delivered" },
                     ].map((order, idx) => (
                       <tr key={idx}>
-                        <td style={{ fontWeight: "700", color: "#E68457" }}>{order.id}</td>
+                        <td style={{ fontWeight: "700", color: "#6C38CC" }}>{order.id}</td>
                         <td>{order.customer}</td>
                         <td>{order.store}</td>
                         <td>{order.amount}</td>
@@ -371,21 +396,21 @@ export default function Home() {
                       <span>New Store Registration</span>
                       <span>"Sri Balaji Sweets" has requested setup</span>
                     </div>
-                    <button className={styles.actionButton} onClick={() => setActiveNav("Store")}>Approve</button>
+                    <button className={styles.actionButton} onClick={() => handleNavigate("Store")}>Approve</button>
                   </div>
                   <div className={styles.actionItem}>
                     <div className={styles.actionLabel}>
                       <span>Assign Delivery Agent</span>
                       <span>Order #ORD9810 needs a driver</span>
                     </div>
-                    <button className={styles.actionButton} onClick={() => setActiveNav("Delivery Person")}>Assign</button>
+                    <button className={styles.actionButton} onClick={() => handleNavigate("Delivery Person")}>Assign</button>
                   </div>
                   <div className={styles.actionItem}>
                     <div className={styles.actionLabel}>
                       <span>Open Customer Support Chat</span>
                       <span>User Cavin initiated a chat</span>
                     </div>
-                    <button className={styles.actionButton} onClick={() => setActiveNav("Chat / Support")}>Reply</button>
+                    <button className={styles.actionButton} onClick={() => handleNavigate("Chat / Support")}>Reply</button>
                   </div>
                 </div>
               </div>
@@ -402,8 +427,6 @@ export default function Home() {
         return <NotificationCenter />;
       case "Discount":
         return <DiscountCoupons />;
-      case "Categories":
-        return <CategoriesManagement />;
       case "Rating / Review":
         return <RatingReview />;
       case "Admin Users":
@@ -424,18 +447,19 @@ export default function Home() {
       {/* Dynamic Navbar */}
       <Navbar
         activeItem={activeNav}
-        onNavigate={setActiveNav}
+        onNavigate={handleNavigate}
       />
 
-      {/* Main Panel Shell */}
-      <main className={styles.mainWrapper}>
+      {/* Right Content Area (Topbar + Main Panel) */}
+      <div className={styles.contentArea}>
+        <Topbar onNavigate={handleNavigate} />
 
-
-
-        {/* Render Page Content based on selection */}
-        {renderContent()}
-
-      </main>
+        {/* Overview Container Main Shell */}
+        <main className={styles.mainWrapper}>
+          {/* Render Page Content based on selection */}
+          {renderContent()}
+        </main>
+      </div>
     </div>
   );
 }

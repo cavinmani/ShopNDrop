@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import styles from "../../styles/customer-management.module.scss";
+import filterIcon from "../../assets/icons/fliter.png";
 
 interface CustomerItem {
   id: number;
@@ -89,13 +90,8 @@ export default function CustomerManagement() {
           </div>
 
           <button className={styles.filterBtn}>
+            <img src={filterIcon.src} alt="Filter" width="16" height="16" />
             Filter by date
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ marginLeft: 6 }}>
-              <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
-              <line x1="16" y1="2" x2="16" y2="6" />
-              <line x1="8" y1="2" x2="8" y2="6" />
-              <line x1="3" y1="10" x2="21" y2="10" />
-            </svg>
           </button>
         </div>
       </div>
@@ -180,10 +176,9 @@ export default function CustomerManagement() {
             <div className={styles.showEntries}>
               <span>Show</span>
               <select className={styles.select} defaultValue="10">
-                <option value="5">5</option>
-                <option value="10">10</option>
-                <option value="20">20</option>
-                <option value="50">50</option>
+                {["5", "10", "25", "50", "75", "100"].map((n) => (
+                  <option key={n} value={n}>{n}</option>
+                ))}
               </select>
               <span>entries</span>
             </div>

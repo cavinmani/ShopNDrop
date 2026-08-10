@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import styles from "../../styles/delivery-assignment.module.scss";
+import filterIcon from "../../assets/icons/fliter.png";
 
 interface DeliveryPerson {
   sNo: number;
@@ -67,9 +68,7 @@ export default function DeliveryAssignment() {
           </div>
 
           <button className={styles.filterBtn}>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3" />
-            </svg>
+            <img src={filterIcon.src} alt="Filter" width="16" height="16" />
             Filter
           </button>
         </div>
@@ -142,7 +141,7 @@ export default function DeliveryAssignment() {
             value={showEntries}
             onChange={(e) => { setShowEntries(Number(e.target.value)); setCurrentPage(1); }}
           >
-            {[5, 10, 25, 50].map((n) => <option key={n} value={n}>{n}</option>)}
+            {[5, 10, 25, 50, 75, 100].map((n) => <option key={n} value={n}>{n}</option>)}
           </select>
           entries
         </div>

@@ -1,6 +1,6 @@
 $bg-panel: rgba(244, 246, 248, 0.45);
 $bg-card: rgba(255, 255, 255, 0.45);
-$bg-active: #E68457;
+$bg-active: #6C38CC;
 $border-color-card: rgba(0, 0, 0, 0.08);
 $text-primary: #1a1f26;
 $text-secondary: #747d8c;
@@ -148,6 +148,82 @@ $text-secondary: #747d8c;
         background-color: rgba(239, 68, 68, 0.12);
         color: #ef4444;
       }
+    }
+  }
+
+  // Footer Row & Dropdown
+  .footerRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(0, 0, 0, 0.04);
+
+    .showEntries {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      color: $text-secondary;
+      font-weight: 600;
+
+      .select {
+        padding: 4px 8px;
+        border-radius: 8px;
+        border: 1px solid rgba(0, 0, 0, 0.1);
+        background-color: #ffffff;
+        font-weight: 700;
+        color: $text-primary;
+        outline: none;
+      }
+    }
+  }
+}
+
+// Toggle Switch Custom Component Styles
+.toggleSwitch {
+  position: relative;
+  display: inline-block;
+  width: 44px;
+  height: 24px;
+
+  input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+
+    &:checked + .slider {
+      background-color: $bg-active;
+    }
+
+    &:checked + .slider:before {
+      transform: translateX(20px);
+    }
+  }
+
+  .slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #cbd5e1;
+    transition: .3s;
+    border-radius: 24px;
+
+    &:before {
+      position: absolute;
+      content: "";
+      height: 18px;
+      width: 18px;
+      left: 3px;
+      bottom: 3px;
+      background-color: #ffffff;
+      transition: .3s;
+      border-radius: 50%;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
     }
   }
 }

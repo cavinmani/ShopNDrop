@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import styles from "../../styles/product-catalog.module.scss";
+import filterIcon from "../../assets/icons/fliter.png";
 
 interface Product {
   sNo: number;
@@ -83,7 +84,6 @@ export default function ProductCatalog() {
   const [currentPage, setCurrentPage] = useState(1);
   const [selectedIds, setSelectedIds] = useState<number[]>([]);
   const [products, setProducts] = useState<Product[]>(mockProducts);
-  const [refreshCount, setRefreshCount] = useState(58);
 
   const activeProd = products.filter((p) => p.available);
   const pendingProd: Product[] = [];
@@ -116,10 +116,6 @@ export default function ProductCatalog() {
             <h1>Products</h1>
             <p className={styles.subtitle}>List of products in the store</p>
           </div>
-          <div className={styles.refreshBadge}>
-            <span className={styles.greenDot}></span>
-            Auto-refresh in: {refreshCount}s
-          </div>
         </div>
 
         <div className={styles.actionControls}>
@@ -140,9 +136,7 @@ export default function ProductCatalog() {
           </div>
 
           <button className={styles.filterBtn}>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3" />
-            </svg>
+            <img src={filterIcon.src} alt="Filter" width="16" height="16" />
             Filter
           </button>
         </div>
@@ -258,7 +252,7 @@ export default function ProductCatalog() {
             value={showEntries}
             onChange={(e) => { setShowEntries(Number(e.target.value)); setCurrentPage(1); }}
           >
-            {[5, 10, 25, 50].map((n) => <option key={n} value={n}>{n}</option>)}
+            {[5, 10, 25, 50, 75, 100].map((n) => <option key={n} value={n}>{n}</option>)}
           </select>
           entries
         </div>

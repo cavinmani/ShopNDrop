@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import styles from "../../styles/admin-users-settings.module.scss";
+import filterIcon from "../../assets/icons/fliter.png";
 
 interface AdminUser {
   id: number;
@@ -61,10 +62,8 @@ export default function AdminUsersSettings() {
           </div>
 
           <button className={styles.filterBtn}>
+            <img src={filterIcon.src} alt="Filter" width="16" height="16" />
             Filter
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ marginLeft: 6 }}>
-              <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3" />
-            </svg>
           </button>
         </div>
       </div>
@@ -125,10 +124,9 @@ export default function AdminUsersSettings() {
           <div className={styles.showEntries}>
             <span>Show</span>
             <select className={styles.select} defaultValue="10">
-              <option value="5">5</option>
-              <option value="10">10</option>
-              <option value="20">20</option>
-              <option value="50">50</option>
+              {["5", "10", "25", "50", "75", "100"].map((n) => (
+                <option key={n} value={n}>{n}</option>
+              ))}
             </select>
             <span>entries</span>
           </div>

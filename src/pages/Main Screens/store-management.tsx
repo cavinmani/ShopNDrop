@@ -2,6 +2,8 @@
 
 import React, { useState } from "react";
 import styles from "../../styles/store-management.module.scss";
+import StoreForm from "../../components/Storeform";
+import filterIcon from "../../assets/icons/fliter.png";
 
 interface StoreEntry {
   sNo: number;
@@ -15,6 +17,7 @@ interface StoreEntry {
 }
 
 export default function StoreManagement() {
+  const [showAddForm, setShowAddForm] = useState<boolean>(false);
   const [activeTab, setActiveTab] = useState<string>("Active");
   const [searchVal, setSearchVal] = useState<string>("");
   const [entriesLimit, setEntriesLimit] = useState<number>(5);
@@ -82,20 +85,42 @@ export default function StoreManagement() {
     );
   };
 
+  const handleSaveStore = (storeData: any) => {
+    if (storeData.storeName) {
+      const newStore: StoreEntry = {
+        sNo: stores.length + 1,
+        id: `STR${Math.floor(10 + Math.random() * 89)}`,
+        type: storeData.storeType || "Groceries",
+        name: storeData.storeName,
+        contact: storeData.contactName || "Admin",
+        email: storeData.email || "store@gmail.com",
+        mobile: storeData.mobileNumber || "9876543210",
+        available: true,
+      };
+      setStores([newStore, ...stores]);
+    }
+    setShowAddForm(false);
+  };
+
+  if (showAddForm) {
+    return (
+      <StoreForm
+        onCancel={() => setShowAddForm(false)}
+        onSave={handleSaveStore}
+      />
+    );
+  }
+
   return (
     <div className={styles.container}>
       {/* Top Header Section */}
       <div className={styles.headerRow}>
         <div className={styles.titleSection}>
           <h1>Store Management</h1>
-          <div className={styles.refreshBadge}>
-            <span className={styles.greenDot}></span>
-            Auto-refresh in: 32s
-          </div>
         </div>
 
         <div className={styles.actionControls}>
-          <button className={styles.addNewBtn}>
+          <button className={styles.addNewBtn} onClick={() => setShowAddForm(true)}>
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
               <path d="M5 12h14"/><path d="M12 5v14"/>
             </svg>
@@ -118,12 +143,7 @@ export default function StoreManagement() {
           </div>
 
           <button className={styles.filterBtn}>
-            <span className={styles.filterIcon}>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                <line x1="4" x2="14" y1="21" y2="21"/><line x1="4" x2="10" y1="14" y2="14"/><line x1="4" x2="18" y1="7" y2="7"/>
-                <path d="M14 17h8"/><path d="M10 10h12"/><path d="M18 3h4"/>
-              </svg>
-            </span>
+            <img src={filterIcon.src} alt="Filter" width="16" height="16" />
             Filter
           </button>
         </div>
@@ -219,9 +239,9 @@ export default function StoreManagement() {
             value={entriesLimit}
             onChange={(e) => setEntriesLimit(Number(e.target.value))}
           >
-            <option value={5}>5</option>
-            <option value={10}>10</option>
-            <option value={20}>20</option>
+            {[5, 10, 25, 50, 75, 100].map((n) => (
+              <option key={n} value={n}>{n}</option>
+            ))}
           </select>
           entries
         </div>

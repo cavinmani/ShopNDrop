@@ -1,15 +1,21 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import styles from "../../styles/rating-review.module.scss";
 
 export default function RatingReview() {
-  const reviews = [
-    { id: "R-701", customer: "Alice Cooper", item: "Premium Olive Oil", score: "★★★★★", review: "Incredibly fresh and flavorful! Will buy again.", status: "Approved" },
-    { id: "R-702", customer: "Bruce Wayne", item: "Organic Coconut Water", score: "★★★★☆", review: "Taste is solid, but the price is slightly steep.", status: "Approved" },
-    { id: "R-703", customer: "Clark Kent", item: "Fresh Hass Avocados", score: "★★★☆☆", review: "Some of them were a bit overripe. Delivery was quick though.", status: "Pending" },
-    { id: "R-704", customer: "Tony Stark", item: "Whole Grain Sourdough", score: "★☆☆☆☆", review: "Stale bread. Completely unedible. Refund requested.", status: "Spam" },
-  ];
+  const [reviews, setReviews] = useState([
+    { id: "R-701", customer: "Alice Cooper", item: "Premium Olive Oil", score: "★★★★★", review: "Incredibly fresh and flavorful! Will buy again.", active: true },
+    { id: "R-702", customer: "Bruce Wayne", item: "Organic Coconut Water", score: "★★★★☆", review: "Taste is solid, but the price is slightly steep.", active: true },
+    { id: "R-703", customer: "Clark Kent", item: "Fresh Hass Avocados", score: "★★★☆☆", review: "Some of them were a bit overripe. Delivery was quick though.", active: true },
+    { id: "R-704", customer: "Tony Stark", item: "Whole Grain Sourdough", score: "★☆☆☆☆", review: "Stale bread. Completely unedible. Refund requested.", active: false },
+  ]);
+
+  const handleToggle = (id: string) => {
+    setReviews(
+      reviews.map((r) => (r.id === id ? { ...r, active: !r.active } : r))
+    );
+  };
 
   return (
     <div className={styles.container}>
@@ -49,7 +55,7 @@ export default function RatingReview() {
                 <th>Product Item</th>
                 <th>Score</th>
                 <th>Comment</th>
-                <th>Moderation Status</th>
+                <th>Availability Status</th>
               </tr>
             </thead>
             <tbody>
@@ -61,14 +67,36 @@ export default function RatingReview() {
                   <td style={{ color: "#f1c40f", fontSize: "1rem" }}>{rev.score}</td>
                   <td>"{rev.review}"</td>
                   <td>
-                    <span className={`${styles.badge} ${styles[rev.status.toLowerCase()]}`}>
-                      {rev.status}
-                    </span>
+                    <label className={styles.toggleSwitch}>
+                      <input
+                        type="checkbox"
+                        checked={rev.active}
+                        onChange={() => handleToggle(rev.id)}
+                      />
+                      <span className={styles.slider} />
+                    </label>
                   </td>
                 </tr>
               ))}
             </tbody>
           </table>
+        </div>
+
+        {/* Footer Row */}
+        <div className={styles.footerRow}>
+          <div className={styles.showEntries}>
+            <span>Show</span>
+            <select className={styles.select} defaultValue="10">
+              {["5", "10", "25", "50", "75", "100"].map((n) => (
+                <option key={n} value={n}>{n}</option>
+              ))}
+            </select>
+            <span>entries</span>
+          </div>
+
+          <div style={{ fontSize: "0.8rem", color: "#747d8c" }}>
+            Showing 1 to 4 of 4 entries
+          </div>
         </div>
       </div>
     </div>

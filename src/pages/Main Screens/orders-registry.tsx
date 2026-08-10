@@ -1,15 +1,21 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import styles from "../../styles/orders-registry.module.scss";
 
 export default function OrdersRegistry() {
-  const orders = [
-    { id: "ORD-9901", customer: "Sarah Jenkins", items: "3x Organic Milk, 1x Avocados", total: "$28.45", date: "2026-06-22 15:40", status: "Pending" },
-    { id: "ORD-9902", customer: "Liam Neeson", items: "1x Ribeye Steak, 2x Soda", total: "$42.12", date: "2026-06-22 14:15", status: "Delivered" },
-    { id: "ORD-9903", customer: "Emily Blunt", items: "4x Greek Yogurt, 1x Honey", total: "$19.80", date: "2026-06-22 11:30", status: "Delivered" },
-    { id: "ORD-9904", customer: "Robert Downey", items: "2x Protein Powder", total: "$119.98", date: "2026-06-22 09:05", status: "Cancelled" },
-  ];
+  const [orders, setOrders] = useState([
+    { id: "ORD-9901", customer: "Sarah Jenkins", items: "3x Organic Milk, 1x Avocados", total: "$28.45", date: "2026-06-22 15:40", active: true },
+    { id: "ORD-9902", customer: "Liam Neeson", items: "1x Ribeye Steak, 2x Soda", total: "$42.12", date: "2026-06-22 14:15", active: true },
+    { id: "ORD-9903", customer: "Emily Blunt", items: "4x Greek Yogurt, 1x Honey", total: "$19.80", date: "2026-06-22 11:30", active: true },
+    { id: "ORD-9904", customer: "Robert Downey", items: "2x Protein Powder", total: "$119.98", date: "2026-06-22 09:05", active: false },
+  ]);
+
+  const handleToggle = (id: string) => {
+    setOrders(
+      orders.map((o) => (o.id === id ? { ...o, active: !o.active } : o))
+    );
+  };
 
   return (
     <div className={styles.container}>
@@ -49,7 +55,7 @@ export default function OrdersRegistry() {
                 <th>Purchased Items</th>
                 <th>Total Value</th>
                 <th>Transaction Date</th>
-                <th>Status</th>
+                <th>Availability Status</th>
               </tr>
             </thead>
             <tbody>
@@ -61,14 +67,36 @@ export default function OrdersRegistry() {
                   <td>{order.total}</td>
                   <td>{order.date}</td>
                   <td>
-                    <span className={`${styles.badge} ${styles[order.status.toLowerCase()]}`}>
-                      {order.status}
-                    </span>
+                    <label className={styles.toggleSwitch}>
+                      <input
+                        type="checkbox"
+                        checked={order.active}
+                        onChange={() => handleToggle(order.id)}
+                      />
+                      <span className={styles.slider} />
+                    </label>
                   </td>
                 </tr>
               ))}
             </tbody>
           </table>
+        </div>
+
+        {/* Footer Row */}
+        <div className={styles.footerRow}>
+          <div className={styles.showEntries}>
+            <span>Show</span>
+            <select className={styles.select} defaultValue="10">
+              {["5", "10", "25", "50", "75", "100"].map((n) => (
+                <option key={n} value={n}>{n}</option>
+              ))}
+            </select>
+            <span>entries</span>
+          </div>
+
+          <div style={{ fontSize: "0.8rem", color: "#747d8c" }}>
+            Showing 1 to 4 of 4 entries
+          </div>
         </div>
       </div>
     </div>

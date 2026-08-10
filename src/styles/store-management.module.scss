@@ -1,10 +1,10 @@
 $bg-panel: rgba(255, 255, 255, 0.45);
-$bg-active-purple: #E68457;
-$bg-light-purple: rgba(230, 132, 87, 0.08);
+$bg-active-purple: #6C38CC;
+$bg-light-purple: rgba(108, 56, 204, 0.08);
 $border-color: #f1f5f9;
 $text-primary: #1e293b;
 $text-secondary: #64748b;
-$text-purple: #E68457;
+$text-purple: #6C38CC;
 
 .container {
   display: flex;
@@ -71,13 +71,13 @@ $text-purple: #E68457;
       background-color: $bg-active-purple;
       color: #ffffff;
       padding: 9px 18px;
-      border-radius: 24px;
+      border-radius: 12px;
       font-weight: 700;
       font-size: 0.82rem;
       border: none;
       cursor: pointer;
       transition: all 0.2s ease;
-      box-shadow: 0 4px 12px rgba(230, 132, 87, 0.15);
+      box-shadow: 0 4px 12px rgba(108, 56, 204, 0.15);
 
       &:hover {
         opacity: 0.95;
@@ -112,7 +112,7 @@ $text-purple: #E68457;
         &:focus {
           border-color: $bg-active-purple;
           background-color: rgba(255, 255, 255, 0.65);
-          box-shadow: 0 0 0 3px rgba(230, 132, 87, 0.1);
+          box-shadow: 0 0 0 3px rgba(108, 56, 204, 0.1);
         }
       }
     }
@@ -347,7 +347,7 @@ $text-purple: #E68457;
       width: 18px;
       left: 3px;
       bottom: 3px;
-      background-color: transparent;
+      background-color: #ffffff;
       transition: .3s;
       border-radius: 50%;
       box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
@@ -430,7 +430,7 @@ $text-purple: #E68457;
         background-color: $bg-active-purple;
         border-color: $bg-active-purple;
         color: #ffffff;
-        box-shadow: 0 2px 6px rgba(230, 132, 87, 0.15);
+        box-shadow: 0 2px 6px rgba(108, 56, 204, 0.15);
       }
     }
 
