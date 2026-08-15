@@ -2,7 +2,9 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import styles from "../styles/topbar.module.scss";
-import Logo from "../assets/logo.png";
+import logo from "../assets/logo.png";
+
+import { getAuthUser, logout, AdminUser } from "../utils/auth";
 
 interface TopbarProps {
   onNavigate?: (item: string) => void;
@@ -12,9 +14,17 @@ interface TopbarProps {
 export default function Topbar({ onNavigate, onSignOut }: TopbarProps) {
   const [isProfileDropdownOpen, setIsProfileDropdownOpen] = useState(false);
   const [isNotificationDropdownOpen, setIsNotificationDropdownOpen] = useState(false);
+  const [currentUser, setCurrentUser] = useState<AdminUser | null>(null);
 
   const profileDropdownRef = useRef<HTMLDivElement>(null);
   const notificationDropdownRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const user = getAuthUser();
+    if (user) {
+      setCurrentUser(user);
+    }
+  }, []);
 
   // Close dropdowns when clicking outside
   useEffect(() => {
@@ -60,9 +70,8 @@ export default function Topbar({ onNavigate, onSignOut }: TopbarProps) {
     if (onSignOut) {
       onSignOut();
     } else {
-      if (window.confirm("Are you sure you want to sign out?")) {
-        alert("Signed out successfully!");
-      }
+      logout();
+      window.location.href = "/login";
     }
   };
 
@@ -78,7 +87,7 @@ export default function Topbar({ onNavigate, onSignOut }: TopbarProps) {
     <header className={styles.topbarContainer}>
       {/* Left Corner: logo.png */}
       <div className={styles.logoSection}>
-        <img src={Logo.src} alt="ShopNDrop Logo" className={styles.brandLogo} />
+        <img src={logo} alt="ShopNDrop Logo" className={styles.brandLogo} />
       </div>
 
       {/* Right Corner: Notification & Profile */}
@@ -127,12 +136,12 @@ export default function Topbar({ onNavigate, onSignOut }: TopbarProps) {
           >
             <div className={styles.profileAvatar}>
               <img
-                src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&h=100&fit=crop"
+                src={currentUser?.profileImage || "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&h=100&fit=crop"}
                 alt="Admin profile"
               />
             </div>
             <div className={styles.profileInfo}>
-              <span className={styles.profileName}>Admin</span>
+              <span className={styles.profileName}>{currentUser?.name || "Admin"}</span>
               <span className={styles.profileRole}>Super Admin</span>
             </div>
             <div className={`${styles.dropdownArrow} ${isProfileDropdownOpen ? styles.arrowRotated : ""}`}>
@@ -146,8 +155,8 @@ export default function Topbar({ onNavigate, onSignOut }: TopbarProps) {
           {isProfileDropdownOpen && (
             <div className={styles.profileDropdown}>
               <div className={styles.dropdownHeader}>
-                <span className={styles.headerName}>Admin User</span>
-                <span className={styles.headerEmail}>admin@shopndrop.com</span>
+                <span className={styles.headerName}>{currentUser?.name || "Admin User"}</span>
+                <span className={styles.headerEmail}>{currentUser?.email || "admin@shopndrop.com"}</span>
               </div>
               <div className={styles.dropdownMenu}>
                 <button

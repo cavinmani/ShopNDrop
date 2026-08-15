@@ -42,14 +42,21 @@ interface SuggestedKnowledgeItem {
   };
 }
 
+import { isAuthenticated, logout } from "../../utils/auth";
+
 export default function Home() {
   const [activeNav, setActiveNav] = useState<string>("Dashboard");
   const [activeTab, setActiveTab] = useState<string>("Cases");
   const [theme, setTheme] = useState<"light" | "dark">("light");
 
-  // Load active navigation tab from URL or localStorage on mount
+  // Load active navigation tab from URL or localStorage on mount & verify auth
   useEffect(() => {
     if (typeof window !== "undefined") {
+      if (!isAuthenticated()) {
+        window.location.href = "/login";
+        return;
+      }
+
       const urlParams = new URLSearchParams(window.location.search);
       const tabFromUrl = urlParams.get("tab");
       const savedNav = localStorage.getItem("admin_active_nav");
@@ -70,6 +77,11 @@ export default function Home() {
       url.searchParams.set("tab", item);
       window.history.replaceState({}, "", url.toString());
     }
+  };
+
+  const handleSignOut = () => {
+    logout();
+    window.location.href = "/login";
   };
 
   // Mock data for the columns
@@ -452,7 +464,7 @@ export default function Home() {
 
       {/* Right Content Area (Topbar + Main Panel) */}
       <div className={styles.contentArea}>
-        <Topbar onNavigate={handleNavigate} />
+        <Topbar onNavigate={handleNavigate} onSignOut={handleSignOut} />
 
         {/* Overview Container Main Shell */}
         <main className={styles.mainWrapper}>
